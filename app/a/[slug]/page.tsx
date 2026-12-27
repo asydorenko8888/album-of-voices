@@ -1,0 +1,1 @@
+export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params; return <main style={{padding:24}}><h1>Album: {slug}</h1><p>Public/link album book view: cover, page flip, photo/video/audio/text pages, music, QR share. Private albums require owner sign-in.</p></main>}
