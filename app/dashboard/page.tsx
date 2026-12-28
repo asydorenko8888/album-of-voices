@@ -1,1 +1,3 @@
-export default function Page(){return <main style={{padding:24}}><h1>My albums</h1><p>Sign in, choose a template, pay $39 + $29/year or $3/month. Auth.js Google/GitHub configured in auth.ts; set AUTH_* env vars.</p><p>Limits this month: 50 photos · 5 videos · 10 audio · unlimited text.</p></main>}
+import DashboardClient from '@/components/DashboardClient';
+export const metadata={title:'My albums — Album of Voices',robots:{index:false}};
+export default function Page(){return <DashboardClient/>}

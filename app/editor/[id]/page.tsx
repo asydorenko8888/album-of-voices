@@ -1,1 +1,5 @@
-export default function Page(){return <main style={{padding:24}}><h1>Album editor</h1><p>Add photo / video / living photo / audio (record voice in browser) / text. Reorder pages, cover, access: private / link / public, invite family.</p><button>Record voice</button> <button>Upload photo</button> <button>Export archive</button><p>Read-only albums: viewing and export work, adding is closed until renewal. Never deleted.</p></main>}
+import EditorClient from '@/components/EditorClient';
+export const metadata={title:'Album editor — Album of Voices',robots:{index:false}};
+export default async function Page({params}:{params:Promise<{id:string}>}){
+ const {id}=await params; return <EditorClient albumId={id}/>;
+}

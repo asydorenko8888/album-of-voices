@@ -14,3 +14,8 @@ CREATE TABLE waitlist(email TEXT PRIMARY KEY, language TEXT DEFAULT 'en', create
 CREATE INDEX idx_albums_owner ON albums(owner_id); CREATE INDEX idx_pages_album ON pages(album_id,position);
 -- Trust rule: expired subscription => read_only, NEVER delete. Enforced in lib/limits.ts + cron:
 -- UPDATE albums SET status='read_only' WHERE subscription_ends_at < now() AND status='active';
+-- 27.12.2026 additions (idempotent, safe to re-run)
+ALTER TABLE users ADD COLUMN IF NOT EXISTS stripe_customer_id TEXT;
+ALTER TABLE albums ADD COLUMN IF NOT EXISTS stripe_subscription_id TEXT;
+CREATE INDEX IF NOT EXISTS idx_albums_stripe_sub ON albums(stripe_subscription_id);
+CREATE INDEX IF NOT EXISTS idx_albums_public ON albums(access,updated_at) WHERE deleted_at IS NULL;
